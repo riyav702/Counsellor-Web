@@ -6,7 +6,7 @@ import "./Navbar.css";
 import { auth, database } from "../../firebase/auth";
 import { ref, get } from "firebase/database";
 import { ThemeContext } from "../../App";
-import { Switch } from "antd";
+import { Switch, Modal } from "antd"; // ✅ Added Modal
 import { toast } from "react-toastify";
 
 // Signout function
@@ -61,17 +61,27 @@ const Navbar = () => {
     }
   }, [navigate]);
 
+  // ✅ Updated with confirmation dialog
   const handleSignOut = useCallback(() => {
-    signOut(auth)
-      .then(() => {
-        localStorage.removeItem("login");
-        navigate("/");
-      })
-      .catch((err) => {
-        toast.error(err.message, {
-          className: "toast-message",
-        });
-      });
+    Modal.confirm({
+      title: "Are you sure you want to log out?",
+      content: "You will need to log in again to access your dashboard.",
+      okText: "Log Out",
+      okType: "danger",
+      cancelText: "Cancel",
+      onOk: () => {
+        return signOut(auth)
+          .then(() => {
+            localStorage.removeItem("login");
+            navigate("/");
+          })
+          .catch((err) => {
+            toast.error(err.message, {
+              className: "toast-message",
+            });
+          });
+      },
+    });
   }, [navigate]);
 
   const toggleMenuCallback = useCallback(() => {
@@ -204,14 +214,7 @@ const MenuSection = ({ user, handleSignOut, menuOpen, toggleTheme, theme }) => {
             )}
           </>
         ) : (
-          <>
-            {/* <MenuItem>
-              <a href="/">Login</a>
-            </MenuItem>
-            <MenuItem>
-              <a href="/admin/login" className="admin-link">Admin Login</a>
-            </MenuItem> */}
-          </>
+          <></>
         )}
         <li>
           <Switch

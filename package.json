@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "node vite.config.js",
+    "start": "vite",
     "server": "node server.js",
     "server:dev": "nodemon server.js",
     "dev:full": "concurrently \"npm run dev\" \"npm run server:dev\""
@@ -66,6 +66,6 @@
     "concurrently": "^8.2.2",
     "nodemon": "^3.1.9",
     "react-toastify": "^10.0.5",
-    "vite": "^5.4.8"
+    "vite": "^7.1.3"
   }
 }
