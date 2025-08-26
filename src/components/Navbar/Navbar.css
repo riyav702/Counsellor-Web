@@ -148,11 +148,12 @@
 }
 
 #dark .profile_btn {
-  color: white;
+  color: white; 
+  background-color: #98a4f8 !important; /* ✅ text will always be white in dark mode */
 }
 
 #dark .profile_btn:hover {
-  background-color: var(--btnColor);
+  background-color: #133c76;
 }
 
 #dark .admin_btn {
@@ -245,7 +246,7 @@
 }
 
 .profile_btn:hover {
-  background-color: #050A30;
+  background-color: #97a2f7;
 }
 
 /* Ensure no hover line appears on the profile button */
@@ -804,6 +805,7 @@
     padding: 0 30px;
   }
 }
+
 
 
 
